@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Head — Edit Screen</title>
+<link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+<header class="app-header">
+  <div><h1>Letter Head — Edit Screen</h1><p>Sara data yahan type karein, preview saath saath change hoga</p></div>
+  <div class="toolbar"><a class="btn secondary" href="/">Output Page</a></div>
+</header>
+<main class="edit-wrap">
+  <section class="card">
+    <h2>Letter Data</h2>
+    <p class="note">Change karke Save dabayein, phir Output page se Print/PDF karein.</p>
+
+    <div class="field"><label>Letter Title (JOB OFFER LETTER ki jagah jo likhna ho)</label><input type="text" data-field="letterTitle"></div>
+
+    <div class="editor-label">Letter Body <span>(Visual Editor)</span></div>
+    <div class="editor-box"><div class="editor-toolbar">
+      <button type="button" data-cmd="undo" title="Undo">↩</button>
+      <button type="button" data-cmd="redo" title="Redo">↪</button>
+      <span class="sep"></span>
+      <select id="blockSel" title="Paragraph / Heading">
+        <option value="">Style</option>
+        <option value="P">Paragraph</option>
+        <option value="H1">Heading 1</option>
+        <option value="H2">Heading 2</option>
+        <option value="H3">Heading 3</option>
+      </select>
+      <select id="fontSel" title="Font">
+        <option value="">Font</option>
+        <option>Arial</option><option>Calibri</option><option>Georgia</option>
+        <option>Times New Roman</option><option>Verdana</option><option>Courier New</option>
+      </select>
+      <select id="fontSizeSel" title="Font Size">
+        <option value="">Size</option>
+        <option value="1">8pt</option><option value="2">10pt</option>
+        <option value="3">12pt</option><option value="4">14pt</option>
+        <option value="5">18pt</option><option value="6">24pt</option>
+        <option value="7">36pt</option>
+      </select>
+      <span class="sep"></span>
+      <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+      <button type="button" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <label>Text Colour</label><input type="color" id="foreColor" value="#111111">
+      <label>Highlight</label><input type="color" id="backColor" value="#ffff00">
+      <span class="sep"></span>
+      <button type="button" data-cmd="justifyLeft" title="Align Left">Left</button>
+      <button type="button" data-cmd="justifyCenter" title="Align Center">Center</button>
+      <button type="button" data-cmd="justifyRight" title="Align Right">Right</button>
+      <button type="button" data-cmd="justifyFull" title="Justify">Justify</button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="insertUnorderedList" title="Bullet List">• List</button>
+      <button type="button" data-cmd="insertOrderedList" title="Number List">1. List</button>
+      <button type="button" data-cmd="outdent" title="Decrease Indent">⇤</button>
+      <button type="button" data-cmd="indent" title="Increase Indent">⇥</button>
+      <span class="sep"></span>
+      <button type="button" id="linkBtn" title="Add Link">Link</button>
+      <button type="button" id="tableBtn" title="Insert Table">Table</button>
+      <button type="button" data-cmd="insertHorizontalRule" title="Horizontal Line">— Line</button>
+      <button type="button" id="quoteBtn" title="Quote">❝ Quote</button>
+      <button type="button" data-cmd="subscript" title="Subscript">x₂</button>
+      <button type="button" data-cmd="superscript" title="Superscript">x²</button>
+      <button type="button" data-cmd="removeFormat" title="Clear Formatting">Clear</button>
+    </div>
+    <div class="visual-editor" id="bodyEditor" contenteditable="true"></div></div>
+
+    <h3>Reference Line</h3>
+    <div class="grid-2">
+      <div class="field"><label>NTN</label><input type="text" data-field="ntn"></div>
+      <div class="field"><label>Proprietor</label><input type="text" data-field="proprietor"></div>
+      <div class="field"><label>Letter Date</label><input type="text" data-field="letterDate"></div>
+      <div class="field"><label>Ref. No.</label><input type="text" data-field="refNo"></div>
+    </div>
+
+    <h3>Signature</h3>
+    <div class="grid-2">
+      <div class="field"><label>Signature Text</label><input type="text" data-field="signatureText"></div>
+      <div class="field"><label>Signature Colour</label>
+        <div class="color-row"><input type="color" data-field="signatureColor"><span id="signatureColorHex"></span></div>
+      </div>
+      <div class="field"><label>Signatory Name</label><input type="text" data-field="signatoryName"></div>
+      <div class="field"><label>Signatory Title</label><input type="text" data-field="signatoryTitle"></div>
+      <div class="field"><label>Signatory Company</label><input type="text" data-field="signatoryCompany"></div>
+      <div class="field"><label>Signatory Tagline</label><input type="text" data-field="signatoryTagline"></div>
+    </div>
+
+    <h3>Header Contact (clickable)</h3>
+    <div class="grid-2">
+      <div class="field"><label>Phone / WhatsApp Number</label><input type="text" data-field="phone"></div>
+      <div class="field"><label>Email</label><input type="text" data-field="email"></div>
+      <div class="field"><label>Website</label><input type="text" data-field="website"></div>
+      <div class="field"><label>Address Line</label><input type="text" data-field="address"></div>
+    </div>
+    <div class="field"><label>Google Maps Link</label><input type="text" data-field="mapLink"></div>
+
+    <div class="actions">
+      <button class="btn" id="saveBtn">Save</button>
+      <button class="btn dark" id="resetBtn">Reset</button>
+      <a class="btn secondary" href="/" style="border:1.5px solid #bcccdc">Output Page</a>
+    </div>
+    <div class="message" id="msg"></div>
+  </section>
+  <section class="preview-sticky">
+    <div class="letter-shell" id="mount"></div>
+  </section>
+</main>
+<script src="js/letter.js?v=19"></script>
+<script src="js/edit.js?v=19"></script>
+</body>
+</html>

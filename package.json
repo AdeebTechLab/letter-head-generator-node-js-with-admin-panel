@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Node.js Job Offer Letter generator with output page and edit screen","license":"MIT","main":"server.js","name":"offer-letter-generator-nodejs","scripts":{"dev":"node server.js","start":"node server.js"},"version":"1.0.0"}
